@@ -1,0 +1,22 @@
+name: Simple Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  hello-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Hello
+        run: echo "Hello World"
+
+  worked-job:
+    needs: hello-job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Worked
+        run: echo "Worked"
